@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kakudokan Oslo trener Tenshin Shoden Katori Shinto Ryu – en av Japans eldste kampkunsttradisjoner. Lite, dedikert dojo i Oslo tilknyttet Sugino Dojo i Japan." />
+  <meta property="og:title" content="Kakudokan Oslo – Katori Shinto Ryu" />
+  <meta property="og:description" content="Vi praktiserer en av Japans eldste levende kampkunsttradisjonene – en ubrutt linje tilbake til 1447. Et lite, dedikert miljø i Oslo." />
+  <meta property="og:image" content="images/segl.png" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0f0d09" />
+  <title>Kakudokan Oslo – Tenshin Shoden Katori Shinto Ryu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0f0d09;
+      --paper: #f0ebe0;
+      --aged: #e2d9c4;
+      --olive: #7a7a35;
+      --olive-light: #a0a050;
+      --red: #8b1a1a;
+      --red-light: #a02020;
+      --gold: #b8960c;
+      --muted: #5a4e3e;
+      --light-muted: #8a7a68;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Lora', Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    /* paper grain */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 4rem;
+      background: rgba(240, 235, 224, 0.93);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(122, 122, 53, 0.2);
+    }
+
+    .nav-logo-wrap {
+      display: flex; align-items: center; gap: 0.9rem; text-decoration: none;
+    }
+
+    .nav-mon {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      filter: contrast(1.1);
+    }
+
+    .nav-text { display: flex; flex-direction: column; }
+    .nav-name {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1rem; font-weight: 800;
+      color: var(--ink); letter-spacing: 0.04em;
+    }
+    .nav-sub {
+      font-size: 0.6rem; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--light-muted);
+    }
+
+    nav ul { list-style: none; display: flex; gap: 2.2rem; }
+    nav a { text-decoration: none; color: var(--muted); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; transition: color 0.25s; }
+    nav a:hover { color: var(--red); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 55% 45%;
+      position: relative;
+    }
+
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 9rem 5rem 5rem 5rem;
+      position: relative; z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.68rem; letter-spacing: 0.35em;
+      text-transform: uppercase; color: var(--olive);
+      margin-bottom: 1.8rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block; width: 2rem; height: 1px; background: var(--olive);
+    }
+
+    h1 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(3.2rem, 5vw, 5.2rem);
+      font-weight: 800; line-height: 1.05;
+      color: var(--ink); margin-bottom: 1.4rem;
+    }
+    h1 .kanji {
+      display: block; font-size: clamp(1rem, 1.8vw, 1.6rem);
+      font-weight: 400; color: var(--light-muted);
+      letter-spacing: 0.3em; margin-top: 0.6rem;
+    }
+
+    .hero-desc {
+      font-size: 1rem; line-height: 1.85;
+      color: var(--muted); max-width: 40ch;
+      margin-bottom: 1.5rem; font-style: italic;
+    }
+
+    .hero-link-main {
+      font-size: 0.8rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--light-muted);
+      text-decoration: none; margin-bottom: 2.5rem;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: color 0.25s;
+    }
+    .hero-link-main:hover { color: var(--olive); }
+    .hero-link-main::before {
+      content: '';
+      display: inline-block; width: 1.2rem; height: 1px; background: currentColor;
+    }
+
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 1rem;
+      background: var(--red); color: white; text-decoration: none;
+      padding: 0.95rem 2.2rem; font-size: 0.78rem;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      transition: background 0.3s, gap 0.3s; width: fit-content;
+    }
+    .hero-cta:hover { background: var(--red-light); gap: 1.4rem; }
+    .hero-cta::after { content: '→'; font-style: normal; }
+
+    /* Hero right – scroll painting */
+    .hero-right {
+      position: relative; overflow: hidden;
+      background: #1a160f;
+    }
+
+    .hero-scroll-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: right center;
+      opacity: 0.65;
+      mix-blend-mode: luminosity;
+    }
+
+    /* olive tint overlay */
+    .hero-right::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(122,122,53,0.18) 0%, rgba(10,8,4,0.55) 100%);
+    }
+
+    .hero-right-overlay {
+      position: absolute; inset: 0; z-index: 2;
+      display: flex; align-items: flex-end; justify-content: flex-start;
+      padding: 3rem;
+    }
+
+    .hero-right-caption {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 0.75rem; letter-spacing: 0.25em;
+      color: rgba(240,235,224,0.35);
+      writing-mode: vertical-rl;
+    }
+
+    /* left gradient fade into right panel */
+    .hero-left::after {
+      content: '';
+      position: absolute; right: -1px; top: 0; bottom: 0;
+      width: 80px;
+      background: linear-gradient(to right, transparent, #1a160f);
+      pointer-events: none; z-index: 1;
+    }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; gap: 1.5rem; padding: 2rem 5rem;
+    }
+    .section-divider::before, .section-divider::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(to right, transparent, rgba(122,122,53,0.3));
+    }
+    .section-divider::after { background: linear-gradient(to left, transparent, rgba(122,122,53,0.3)); }
+    .sd-mon { font-size: 1.2rem; color: var(--olive); opacity: 0.7; }
+
+    /* ── SHARED SECTION STYLES ── */
+    .section-label {
+      font-size: 0.68rem; letter-spacing: 0.35em;
+      text-transform: uppercase; color: var(--olive);
+      margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .section-label::before {
+      content: ''; display: inline-block;
+      width: 1.5rem; height: 1px; background: var(--olive);
+    }
+
+    h2 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 600; line-height: 1.2;
+      margin-bottom: 2.5rem; color: var(--ink);
+    }
+
+    /* ── OM OSS ── */
+    #om {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+      align-items: start; max-width: 1200px; margin: 0 auto;
+      padding: 5rem 5rem;
+    }
+
+    #om p {
+      font-size: 1rem; line-height: 1.9;
+      color: var(--muted); margin-bottom: 1.5rem;
+    }
+
+    .sugino-link {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.8rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--red);
+      text-decoration: none; border-bottom: 1px solid rgba(139,26,26,0.25);
+      padding-bottom: 0.1rem; transition: border-color 0.3s;
+    }
+    .sugino-link:hover { border-color: var(--red); }
+    .sugino-link::after { content: '↗'; font-style: normal; font-size: 0.9em; }
+
+    .fact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1px; background: rgba(122,122,53,0.12);
+      border: 1px solid rgba(122,122,53,0.12);
+    }
+    .fact { background: var(--paper); padding: 1.8rem; }
+    .fact-number {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 2.4rem; font-weight: 800;
+      color: var(--olive); line-height: 1; margin-bottom: 0.4rem;
+    }
+    .fact-label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--light-muted); }
+
+    .history-line {
+      position: relative; padding-left: 2rem;
+      border-left: 1px solid rgba(122,122,53,0.25); margin-top: 2.5rem;
+    }
+    .history-event { margin-bottom: 2.2rem; position: relative; }
+    .history-event::before {
+      content: ''; position: absolute;
+      left: -2.35rem; top: 0.35rem;
+      width: 6px; height: 6px; border-radius: 50%; background: var(--olive);
+    }
+    .history-year { font-size: 0.68rem; letter-spacing: 0.2em; color: var(--olive); text-transform: uppercase; margin-bottom: 0.3rem; }
+    .history-event p { font-size: 0.93rem; line-height: 1.7; color: var(--muted); }
+
+    /* ── TRENING ── */
+    #trening-wrap {
+      background: var(--ink); color: var(--paper);
+    }
+    #trening-wrap .inner {
+      max-width: 1200px; margin: 0 auto; padding: 6rem 5rem;
+    }
+    #trening-wrap .section-label { color: var(--olive-light); }
+    #trening-wrap .section-label::before { background: var(--olive-light); }
+    #trening-wrap h2 { color: var(--paper); }
+
+    .curriculum-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: rgba(255,255,255,0.05); margin-top: 3rem;
+    }
+    .curriculum-item {
+      background: var(--ink); padding: 2.5rem 2rem;
+      border-top: 2px solid transparent; transition: border-color 0.3s;
+    }
+    .curriculum-item:hover { border-color: var(--olive); }
+    .ci-jp { font-family: 'Shippori Mincho', serif; font-size: 2.5rem; color: rgba(240,235,224,0.06); margin-bottom: 0.4rem; }
+    .ci-title { font-family: 'Shippori Mincho', serif; font-size: 1.25rem; color: var(--paper); margin-bottom: 0.25rem; }
+    .ci-sub { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--olive-light); margin-bottom: 0.9rem; }
+    .ci-desc { font-size: 0.88rem; line-height: 1.75; color: rgba(240,235,224,0.42); }
+
+    /* ── NYHETER ── */
+    #nyheter { max-width: 1200px; margin: 0 auto; padding: 6rem 5rem; }
+
+    .news-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      gap: 2px; background: rgba(122,122,53,0.1); margin-top: 3rem;
+    }
+    .news-card {
+      background: var(--paper); padding: 2.2rem 2rem;
+      text-decoration: none; color: inherit;
+      transition: background 0.3s; display: flex; flex-direction: column;
+    }
+    .news-card:hover { background: var(--aged); }
+    .news-card.featured { grid-row: span 2; padding: 3rem; }
+    .news-date { font-size: 0.64rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--light-muted); margin-bottom: 1rem; }
+    .news-title { font-family: 'Shippori Mincho', serif; font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: var(--ink); margin-bottom: 0.9rem; }
+    .news-card.featured .news-title { font-size: 1.75rem; }
+    .news-excerpt { font-size: 0.88rem; line-height: 1.78; color: var(--muted); font-style: italic; margin-top: auto; }
+    .news-tag { display: inline-block; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--olive); border: 1px solid rgba(122,122,53,0.35); padding: 0.2rem 0.55rem; margin-bottom: 0.9rem; }
+    .fb-share { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--light-muted); margin-top: 1.5rem; text-decoration: none; transition: color 0.3s; }
+    .fb-share:hover { color: #1877f2; }
+    .fb-icon { width: 15px; height: 15px; fill: currentColor; }
+
+    /* ── PRAKTISK ── */
+    #praktisk-wrap { background: var(--aged); }
+    #praktisk-wrap .inner {
+      max-width: 1200px; margin: 0 auto; padding: 6rem 5rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start;
+    }
+    .info-block { margin-bottom: 2.2rem; }
+    .info-block h3 { font-family: 'Shippori Mincho', serif; font-size: 1.05rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--ink); }
+    .info-block p { font-size: 0.93rem; line-height: 1.8; color: var(--muted); }
+    .info-block a { color: var(--red); text-decoration: none; }
+
+    /* ── KONTAKT ── */
+    #kontakt { max-width: 1200px; margin: 0 auto; padding: 6rem 5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .kontakt-text p { font-size: 1rem; line-height: 1.85; color: var(--muted); margin-bottom: 1.4rem; }
+    .kontakt-link { display: inline-flex; align-items: center; gap: 0.7rem; color: var(--red); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.1em; margin-top: 0.8rem; transition: gap 0.3s; }
+    .kontakt-link:hover { gap: 1rem; }
+    .kontakt-link::after { content: '→'; }
+
+    /* segl stor i kontakt */
+    .kontakt-segl {
+      display: flex; align-items: center; justify-content: center;
+    }
+    .kontakt-segl img {
+      width: min(320px, 90%);
+      opacity: 0.12;
+      filter: sepia(0.3);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink); color: rgba(240,235,224,0.32);
+      padding: 3rem 5rem; display: flex;
+      justify-content: space-between; align-items: center;
+      font-size: 0.72rem; letter-spacing: 0.1em;
+    }
+    .footer-left { display: flex; align-items: center; gap: 1rem; }
+    .footer-mon { width: 32px; height: 32px; border-radius: 50%; opacity: 0.4; object-fit: cover; }
+    .footer-name { font-family: 'Shippori Mincho', serif; font-size: 1rem; color: rgba(240,235,224,0.5); }
+    footer a { color: rgba(240,235,224,0.32); text-decoration: none; transition: color 0.3s; }
+    footer a:hover { color: var(--paper); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+    .hero-left > * { animation: fadeUp 0.8s ease both; }
+    .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+    .hero-left > *:nth-child(2) { animation-delay: 0.25s; }
+    .hero-left > *:nth-child(3) { animation-delay: 0.4s; }
+    .hero-left > *:nth-child(4) { animation-delay: 0.5s; }
+    .hero-left > *:nth-child(5) { animation-delay: 0.62s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      nav ul { gap: 1rem; }
+      #hero { grid-template-columns: 1fr; }
+      .hero-right { min-height: 50vw; }
+      .hero-left { padding: 7rem 2rem 3rem; }
+      .hero-left::after { display: none; }
+      #om { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 2rem; }
+      .curriculum-grid { grid-template-columns: 1fr; }
+      .news-grid { grid-template-columns: 1fr; }
+      .news-card.featured { grid-row: auto; }
+      #trening-wrap .inner, #nyheter, #praktisk-wrap .inner, #kontakt { padding: 4rem 2rem; }
+      #praktisk-wrap .inner { grid-template-columns: 1fr; gap: 2rem; }
+      #kontakt { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem; }
+    }
+
+    /* ── SENSEI CARDS ── */
+    .sensei-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1px; background: rgba(122,122,53,0.12);
+      margin-top: 3rem;
+    }
+    .sensei-card {
+      background: var(--paper); padding: 2rem 1.8rem;
+    }
+    .sensei-dan {
+      font-size: 0.65rem; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--olive);
+      margin-bottom: 0.6rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .sensei-dan::before {
+      content: ''; display: inline-block;
+      width: 1rem; height: 1px; background: var(--olive);
+    }
+    .sensei-name {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.35rem; font-weight: 600;
+      color: var(--ink); margin-bottom: 0.25rem;
+    }
+    .sensei-role {
+      font-size: 0.72rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--light-muted);
+      margin-bottom: 1rem;
+    }
+    .sensei-bio {
+      font-size: 0.9rem; line-height: 1.8;
+      color: var(--muted); font-style: italic;
+    }
+    .sensei-tags {
+      display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.2rem;
+    }
+    .sensei-tag {
+      font-size: 0.6rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--muted);
+      border: 1px solid rgba(122,122,53,0.25);
+      padding: 0.2rem 0.55rem;
+    }
+
+    /* ── DOJO NETWORK ── */
+    #dojo-network-wrap {
+      background: var(--ink);
+    }
+    #dojo-network-wrap .inner {
+      max-width: 1200px; margin: 0 auto; padding: 6rem 5rem;
+    }
+    #dojo-network-wrap .section-label { color: var(--olive-light); }
+    #dojo-network-wrap .section-label::before { background: var(--olive-light); }
+    #dojo-network-wrap h2 { color: var(--paper); }
+    #dojo-network-wrap .section-intro {
+      font-size: 1rem; line-height: 1.85; color: rgba(240,235,224,0.5);
+      font-style: italic; max-width: 55ch; margin-bottom: 3rem;
+    }
+
+    .dojo-map-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .dojo-card {
+      background: var(--ink);
+      padding: 2rem 1.8rem;
+      text-decoration: none;
+      display: block;
+      border-top: 2px solid transparent;
+      transition: border-color 0.3s, background 0.3s;
+      position: relative;
+    }
+    .dojo-card:hover {
+      border-color: var(--olive-light);
+      background: rgba(255,255,255,0.03);
+    }
+    .dojo-card.honbu {
+      border-color: var(--red);
+      grid-column: span 3;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 2rem;
+      padding: 2rem 2.5rem;
+    }
+    .dojo-card.honbu:hover { border-color: var(--red-light); }
+
+    .dojo-location {
+      font-size: 0.62rem; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--olive-light);
+      margin-bottom: 0.5rem;
+    }
+    .dojo-card.honbu .dojo-location { color: rgba(184,150,12,0.8); }
+
+    .dojo-card-name {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.15rem; font-weight: 600;
+      color: var(--paper); margin-bottom: 0.4rem;
+    }
+    .dojo-card.honbu .dojo-card-name { font-size: 1.4rem; }
+
+    .dojo-card-desc {
+      font-size: 0.83rem; line-height: 1.7;
+      color: rgba(240,235,224,0.38);
+    }
+
+    .dojo-arrow {
+      font-size: 1.2rem; color: rgba(240,235,224,0.2);
+      transition: color 0.3s, transform 0.3s;
+    }
+    .dojo-card:hover .dojo-arrow {
+      color: var(--olive-light); transform: translateX(4px);
+    }
+    .dojo-card.honbu:hover .dojo-arrow { color: var(--gold); }
+
+    .honbu-badge {
+      font-size: 0.6rem; letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold); border: 1px solid rgba(184,150,12,0.35);
+      padding: 0.2rem 0.7rem; margin-top: 0.5rem;
+      display: inline-block;
+    }
+
+    @media (max-width: 900px) {
+      .dojo-map-grid { grid-template-columns: 1fr; }
+      .dojo-card.honbu { grid-column: 1; grid-template-columns: 1fr; gap: 0.5rem; }
+      .dojo-arrow { display: none; }
+      #dojo-network-wrap .inner { padding: 4rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo-wrap">
+    <img class="nav-mon" src="images/segl.png" alt="Kakudokan segl" />
+    <div class="nav-text">
+      <span class="nav-name">Kakudokan Oslo</span>
+      <span class="nav-sub">Katori Shinto Ryu</span>
+    </div>
+  </a>
+  <ul>
+    <li><a href="#om">Om oss</a></li>
+    <li><a href="#trening-wrap">Trening</a></li>
+    <li><a href="#nyheter">Nyheter</a></li>
+    <li><a href="#praktisk-wrap">Praktisk</a></li>
+    <li><a href="#dojo-network-wrap">Nettverk</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Tenshin Shoden Katori Shinto Ryu</div>
+    <h1>
+      Kakudokan
+      <span class="kanji">鶴道館 · Oslo</span>
+    </h1>
+    <p class="hero-desc">
+      Vi praktiserer en av Japans eldste levende kampkunsttradisjonene –
+      en ubrutt linje tilbake til 1447. Et lite, dedikert miljø i Oslo.
+    </p>
+    <a href="https://suginodojo.com/" class="hero-link-main" target="_blank" rel="noopener">
+      Tilknyttet Sugino Dojo, Japan
+    </a>
+    <a href="#om" class="hero-cta">Les om oss</a>
+  </div>
+  <div class="hero-right">
+    <img class="hero-scroll-img" src="images/scroll.png" alt="Historisk rullemaleri" />
+    <div class="hero-right-overlay">
+      <span class="hero-right-caption">天真正伝香取神道流</span>
+    </div>
+  </div>
+</section>
+
+<!-- OM OSS -->
+<div class="section-divider"><span class="sd-mon">◈</span></div>
+
+<div id="om">
+  <div>
+    <p class="section-label">Om oss</p>
+    <h2>En levende tradisjon siden 1447</h2>
+    <p>
+      Kakudokan Oslo er et lite, dedikert dojo for Tenshin Shoden Katori Shinto Ryu –
+      en av de eldste dokumenterte kampkunstskolene i Japan. Vi er ca. 15 aktive
+      medlemmer som trener i et nært og uformelt miljø.
+    </p>
+    <p>
+      Skolen ble grunnlagt av Iizasa Choisai Ienao og dekker sverd (kenjutsu),
+      spyd (sojutsu), naginata, bo og mer. Fokus er på å bevare og formidle en
+      komplett bujutsu-tradisjon – ikke konkurranse.
+    </p>
+    <p>
+      Vi er tilknyttet
+      <a href="https://suginodojo.com/" class="sugino-link" target="_blank" rel="noopener">
+        Sugino Dojo, Japan
+      </a>
+      og tar gjerne imot besøk fra interesserte uansett bakgrunn.
+    </p>
+
+    <div class="sensei-grid">
+      <div class="sensei-card">
+        <div class="sensei-dan">7. dan</div>
+        <div class="sensei-name">Eri Kusano</div>
+        <div class="sensei-role">Hovedinstruktør, Kakudokan Norge</div>
+        <p class="sensei-bio">
+          Leder Kakudokan Norge og underviser ved flere dojoer i Skandinavia,
+          inkludert Oslo og Kristiansand. Direkte tilknyttet Yuishinkan Sugino Dojo i Japan.
+        </p>
+        <div class="sensei-tags">
+          <span class="sensei-tag">Kenjutsu</span>
+          <span class="sensei-tag">Iaijutsu</span>
+          <span class="sensei-tag">Sugino-linje</span>
+        </div>
+      </div>
+      <div class="sensei-card">
+        <div class="sensei-dan">5. dan</div>
+        <div class="sensei-name">Såzen Larsen Kusano</div>
+        <div class="sensei-role">Grunnlegger, Kakudokan</div>
+        <p class="sensei-bio">
+          Studerte 13 år ved Sugino Dojo i Japan. Verdensmester i arnis (1989),
+          og zenbuddhistisk prest. Underviser internasjonalt og er en av de mest
+          kjente Katori-instruktørene i Skandinavia.
+        </p>
+        <div class="sensei-tags">
+          <span class="sensei-tag">5. dan Jujutsu</span>
+          <span class="sensei-tag">Zen-prest</span>
+          <span class="sensei-tag">Bojutsu</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="fact-grid">
+      <div class="fact"><div class="fact-number">1447</div><div class="fact-label">Grunnlagt i Japan</div></div>
+      <div class="fact"><div class="fact-number">~15</div><div class="fact-label">Aktive medlemmer</div></div>
+      <div class="fact"><div class="fact-number">8+</div><div class="fact-label">Waza-kategorier</div></div>
+      <div class="fact"><div class="fact-number">Oslo</div><div class="fact-label">Aktivt dojo</div></div>
+    </div>
+    <div class="history-line">
+      <div class="history-event">
+        <div class="history-year">1447</div>
+        <p>Iizasa Choisai Ienao grunnlegger skolen ved Katori-helligdommen i Chiba, Japan.</p>
+      </div>
+      <div class="history-event">
+        <div class="history-year">1927</div>
+        <p>Sugino Dojo etableres i Kawasaki. Familien Sugino viderefører og sprer tradisjonen.</p>
+      </div>
+      <div class="history-event">
+        <div class="history-year">1989</div>
+        <p>Såzen Larsen Kusano begynner ved Sugino Dojo i Japan, der han trener i 13 år under Yoshio Sugino Sensei.</p>
+      </div>
+      <div class="history-event">
+        <div class="history-year">2010-tallet</div>
+        <p>Kakudokan Oslo etableres – ett av de første dojoene for Katori Shinto Ryu i Skandinavia.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRENING -->
+<div id="trening-wrap">
+  <div class="inner">
+    <p class="section-label">Hva vi trener</p>
+    <h2>Katori Shinto Ryu – bugei juhappan</h2>
+    <div class="curriculum-grid">
+      <div class="curriculum-item">
+        <div class="ci-jp">剣</div>
+        <div class="ci-title">Kenjutsu</div>
+        <div class="ci-sub">Sverdkunst</div>
+        <p class="ci-desc">Kjernen i skolen. Kata med tachi og kodachi i ulike holdninger og distanser. Praktiseres med bokken.</p>
+      </div>
+      <div class="curriculum-item">
+        <div class="ci-jp">居</div>
+        <div class="ci-title">Iaijutsu</div>
+        <div class="ci-sub">Trekning og snitt</div>
+        <p class="ci-desc">Rask trekning fra skjeden, snitt og retur. Presisjon, ro og en enkelt avgjørende bevegelse.</p>
+      </div>
+      <div class="curriculum-item">
+        <div class="ci-jp">槍</div>
+        <div class="ci-title">Sojutsu</div>
+        <div class="ci-sub">Spydkunst</div>
+        <p class="ci-desc">Bruk av yari mot sverd og andre spyd. Lange kata som krever kontroll over hele kroppen.</p>
+      </div>
+      <div class="curriculum-item">
+        <div class="ci-jp">薙</div>
+        <div class="ci-title">Naginatajutsu</div>
+        <div class="ci-sub">Stav med blad</div>
+        <p class="ci-desc">Svingede bevegelser med naginata. Tradisjonelt assosiert med bushi og tempel-voktere.</p>
+      </div>
+      <div class="curriculum-item">
+        <div class="ci-jp">棒</div>
+        <div class="ci-title">Bojutsu</div>
+        <div class="ci-sub">Stavkunst</div>
+        <p class="ci-desc">Bruk av den lange staven (roku-shaku-bo). Effektiv mot bevæpnede motstandere.</p>
+      </div>
+      <div class="curriculum-item">
+        <div class="ci-jp">忍</div>
+        <div class="ci-title">Ninjutsu & mer</div>
+        <div class="ci-sub">Øvrige greiner</div>
+        <p class="ci-desc">Skolen dekker også shurikenjutsu, jujutsu og strategiske studier i henhold til menkyo-systemet.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NYHETER -->
+<div class="section-divider"><span class="sd-mon">◈</span></div>
+
+<div id="nyheter">
+  <p class="section-label">Nyheter</p>
+  <h2>Fra dojoet</h2>
+  <div class="news-grid">
+    <a class="news-card featured" href="#">
+      <span class="news-tag">Seminar</span>
+      <div class="news-date">Mars 2026</div>
+      <div class="news-title">Shihan Sugino besøker Oslo – intensivt helgeseminar i april</div>
+      <p class="news-excerpt">
+        Vi er glade for å kunngjøre et intensivt helgeseminar med instruktør fra Sugino Dojo,
+        Japan. Åpent for alle nivåer. Begrenset antall plasser – ta kontakt tidlig.
+      </p>
+      <a class="fb-share" href="#" onclick="return false;">
+        <svg class="fb-icon" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        Del på Facebook
+      </a>
+    </a>
+    <a class="news-card" href="#">
+      <span class="news-tag">Kunngjøring</span>
+      <div class="news-date">Februar 2026</div>
+      <div class="news-title">Nytt treningssted fra mars</div>
+      <p class="news-excerpt">Vi flytter til Sagene Samfunnshus fra og med 1. mars.</p>
+    </a>
+    <a class="news-card" href="#">
+      <span class="news-tag">Bilder</span>
+      <div class="news-date">Januar 2026</div>
+      <div class="news-title">Bilder fra vintersamling 2025</div>
+      <p class="news-excerpt">Se bilder fra årets første intensive samling.</p>
+    </a>
+    <a class="news-card" href="#">
+      <span class="news-tag">Info</span>
+      <div class="news-date">Desember 2025</div>
+      <div class="news-title">Treningsfri i julen – oppstart 8. januar</div>
+      <p class="news-excerpt">Dojo holder pause 23. des. til 7. jan.</p>
+    </a>
+    <a class="news-card" href="#">
+      <span class="news-tag">Veiledning</span>
+      <div class="news-date">November 2025</div>
+      <div class="news-title">Prøvetime: slik melder du deg på</div>
+      <p class="news-excerpt">Ny guide for deg som vurderer å begynne.</p>
+    </a>
+  </div>
+</div>
+
+<!-- PRAKTISK -->
+<div class="section-divider"><span class="sd-mon">◈</span></div>
+
+<div id="praktisk-wrap">
+  <div class="inner">
+    <div>
+      <p class="section-label">Praktisk</p>
+      <h2>Bli med</h2>
+      <div class="info-block">
+        <h3>Treningsdager</h3>
+        <p>Tirsdager kl. 18:30–20:30<br>Lørdager kl. 11:00–13:00</p>
+      </div>
+      <div class="info-block">
+        <h3>Sted</h3>
+        <p>Sagene Samfunnshus<br>Thorvald Meyers gate 2, Oslo</p>
+      </div>
+      <div class="info-block">
+        <h3>Treningsavgift</h3>
+        <p>450 kr/mnd · Studentrabatt tilgjengelig<br>Første gang gratis – kom og se!</p>
+      </div>
+      <div class="info-block">
+        <h3>Utstyr</h3>
+        <p>Ingen krav for nybegynnere. Vi låner ut bokken. Løst, komfortabelt treningstøy holder til å starte.</p>
+      </div>
+    </div>
+    <div>
+      <p class="section-label">Spørsmål og svar</p>
+      <h2>Vanlige spørsmål</h2>
+      <div class="info-block">
+        <h3>Trenger jeg erfaring?</h3>
+        <p>Nei. Vi tar imot nybegynnere og erfarne fra andre stiler. Det viktigste er ærlighet, tålmodighet og respekt.</p>
+      </div>
+      <div class="info-block">
+        <h3>Er dette en konkurransesport?</h3>
+        <p>Nei. Katori Shinto Ryu er en tradisjonell bujutsu-skole uten turneringer. Fokus er kata og personlig utvikling.</p>
+      </div>
+      <div class="info-block">
+        <h3>Hvem er Sugino Dojo?</h3>
+        <p>
+          <a href="https://suginodojo.com/" target="_blank" rel="noopener">Sugino Dojo</a>
+          i Kawasaki, Japan er vår hovedgruppe – en av verdens mest anerkjente skoler for Katori Shinto Ryu, etablert i 1927.
+        </p>
+      </div>
+      <div class="info-block">
+        <h3>Aldersgrense?</h3>
+        <p>Fra 16 år. Yngre etter avtale med foreldre og sensei.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- DOJO NETWORK -->
+<div class="section-divider"><span class="sd-mon">◈</span></div>
+
+<div id="dojo-network-wrap">
+  <div class="inner">
+    <p class="section-label">Kakudokan Norge</p>
+    <h2>Søsterdojoer i Norge</h2>
+    <p class="section-intro">
+      Kakudokan Oslo er del av et større nettverk av dojoer i Norge – alle under
+      Kakudokan Honbu Dojo i Kristiansand og tilknyttet Sugino Dojo i Japan.
+    </p>
+
+    <div class="dojo-map-grid">
+
+      <!-- Honbu Dojo – full width -->
+      <a class="dojo-card honbu" href="http://www.kakudokan.no" target="_blank" rel="noopener">
+        <div>
+          <div class="dojo-location">Kristiansand · Honbu Dojo</div>
+          <div class="dojo-card-name">Kakudokan Kristiansand</div>
+          <span class="honbu-badge">Hovedkvarter · Norge</span>
+        </div>
+        <div class="dojo-card-desc">
+          Kakudokan Honbu Dojo er det norske hovedkvarteret for Tenshin Shoden Katori Shinto Ryu,
+          ledet av Eri Kusano Sensei (7. dan). Alle norske dojoer er tilknyttet herfra.
+        </div>
+        <div class="dojo-arrow">→</div>
+      </a>
+
+      <!-- Viken -->
+      <a class="dojo-card" href="https://www.facebook.com/KakudokanViken/" target="_blank" rel="noopener">
+        <div class="dojo-location">Østlandet</div>
+        <div class="dojo-card-name">Kakudokan Viken</div>
+        <p class="dojo-card-desc">Trener Tenshin Shoden Katori Shinto Ryu som undervist i Sugino Dojo.</p>
+        <div class="dojo-arrow" style="margin-top:1rem;">→</div>
+      </a>
+
+      <!-- Stavanger -->
+      <a class="dojo-card" href="https://www.facebook.com/kakudokanstavanger/" target="_blank" rel="noopener">
+        <div class="dojo-location">Stavanger</div>
+        <div class="dojo-card-name">Kakudokan Stavanger</div>
+        <p class="dojo-card-desc">Trener stridskunsten Tenshin Shoden Katori Shinto Ryu under Eri Kusano sensei.</p>
+        <div class="dojo-arrow" style="margin-top:1rem;">→</div>
+      </a>
+
+      <!-- Horten -->
+      <a class="dojo-card" href="http://renshin-aikido.no/?p=katori-shinto-ryu" target="_blank" rel="noopener">
+        <div class="dojo-location">Horten</div>
+        <div class="dojo-card-name">Katori Shinto Ryu Horten</div>
+        <p class="dojo-card-desc">Katori Shinto Ryu i Horten tilknyttet Kakudokan-nettverket.</p>
+        <div class="dojo-arrow" style="margin-top:1rem;">→</div>
+      </a>
+
+      <!-- Hemsedal -->
+      <a class="dojo-card" href="https://shinkakuzan.com/katori-shinto-ryu/" target="_blank" rel="noopener">
+        <div class="dojo-location">Hemsedal / Vestlandet</div>
+        <div class="dojo-card-name">Shinkakuzan</div>
+        <p class="dojo-card-desc">Dojo under Kakudokan Norge, med Eri Kusano Sensei som hovudinstruktør. Tilknyttet Sugino Dojo i Japan.</p>
+        <div class="dojo-arrow" style="margin-top:1rem;">→</div>
+      </a>
+
+      <!-- Japan -->
+      <a class="dojo-card" href="https://suginodojo.com/" target="_blank" rel="noopener">
+        <div class="dojo-location">Kawasaki, Japan</div>
+        <div class="dojo-card-name">Sugino Dojo</div>
+        <p class="dojo-card-desc">Vår japanske hjemskole – etablert i 1927. Alle norske Kakudokan-dojoer er direkte tilknyttet herfra.</p>
+        <div class="dojo-arrow" style="margin-top:1rem;">↗</div>
+      </a>
+
+    </div>
+  </div>
+</div>
+
+<!-- KONTAKT -->
+<div id="kontakt">
+  <div class="kontakt-text">
+    <p class="section-label">Kontakt</p>
+    <h2>Ta kontakt</h2>
+    <p>
+      Nysgjerrig? Vi setter pris på alle henvendelser – enten du vil prøve en gang,
+      har spørsmål om tradisjonen, eller bare vil diskutere bujutsu.
+    </p>
+    <p>
+      Beste måten å komme i gang er å møte opp på en trening og se selv. Alle er velkomne.
+    </p>
+    <a href="/cdn-cgi/l/email-protection#8afae5f9fecae1ebe1ffeee5e1ebe4a4e4e5" class="kontakt-link"><span class="__cf_email__" data-cfemail="d1a1bea2a591bab0baa4b5bebab0bfffbfbe">[email&#160;protected]</span></a><br>
+    <a href="https://facebook.com" class="kontakt-link" style="margin-top:0.7rem;">Facebook-side</a><br>
+    <a href="https://suginodojo.com/" class="kontakt-link" target="_blank" rel="noopener" style="margin-top:0.7rem;">Sugino Dojo, Japan</a>
+  </div>
+  <div class="kontakt-segl">
+    <img src="images/segl.png" alt="Kakudokan segl" />
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <img class="footer-mon" src="images/segl.png" alt="" />
+    <span class="footer-name">鶴道館 Oslo</span>
+  </div>
+  <div>© 2026 Kakudokan Oslo · Tenshin Sh

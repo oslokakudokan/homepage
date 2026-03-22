@@ -1,0 +1,43 @@
+backend:
+  name: github
+  repo: DITT-BRUKERNAVN/kakudokan-oslo
+  branch: main
+
+media_folder: "images/nyheter"
+public_folder: "/images/nyheter"
+
+locale: 'nb_NO'
+
+collections:
+  - name: "nyheter"
+    label: "Nyheter"
+    folder: "_nyheter"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Tittel", name: "title", widget: "string" }
+      - { label: "Dato", name: "date", widget: "datetime", format: "DD. MMMM YYYY", date_format: "DD. MMMM YYYY", time_format: false }
+      - label: "Kategori"
+        name: "tag"
+        widget: "select"
+        options: ["Seminar", "Kunngjøring", "Bilder", "Info", "Veiledning"]
+      - { label: "Ingress", name: "excerpt", widget: "text", hint: "Kort sammendrag (vises i nyhetslisten)" }
+      - { label: "Innhold", name: "body", widget: "markdown" }
+      - { label: "Bilde (valgfritt)", name: "image", widget: "image", required: false }
+      - label: "Del på Facebook"
+        name: "facebook"
+        widget: "boolean"
+        default: false
+
+  - name: "sider"
+    label: "Sideinnhold"
+    files:
+      - label: "Praktisk info"
+        name: "praktisk"
+        file: "_data/praktisk.yml"
+        fields:
+          - { label: "Treningsdager", name: "treningsdager", widget: "string" }
+          - { label: "Treningstider", name: "treningstider", widget: "string" }
+          - { label: "Adresse", name: "adresse", widget: "string" }
+          - { label: "Treningsavgift", name: "avgift", widget: "string" }
+          - { label: "E-post", name: "epost", widget: "string" }
